@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import os
 import json
 import argparse
@@ -17,7 +18,7 @@ class RaidStats:
 
     def _calcstorage(self, disks, size):
         if self.raidtype == 'mirror':
-            _disks = disks / 2
+            _disks = disks // 2
         elif self.raidtype == 'raidz':
             _disks = disks - 1
         elif self.raidtype == 'raidz2':
